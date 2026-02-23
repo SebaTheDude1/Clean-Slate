@@ -15,6 +15,12 @@ jobs:
         uses: actions/setup-dotnet@v4
         with:
           dotnet-version: '8.0.x'
+      - name: Install Playwright CLI (optional)
+        run: dotnet tool install --global Microsoft.Playwright.CLI
+        continue-on-error: true
+      - name: Install Playwright browsers (optional)
+        run: playwright install --with-deps
+        continue-on-error: true
       - name: Restore
         run: dotnet restore
       - name: Build
