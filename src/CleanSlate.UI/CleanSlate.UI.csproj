@@ -1,0 +1,42 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <UseWPF>true</UseWPF>
+    <LangVersion>12.0</LangVersion>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\CleanSlate.Core\CleanSlate.Core.csproj" />
+    <ProjectReference Include="..\CleanSlate.EmailAutomation\CleanSlate.EmailAutomation.csproj" />
+    <ProjectReference Include="..\CleanSlate.ForensicCleanup\CleanSlate.ForensicCleanup.csproj" />
+    <ProjectReference Include="..\CleanSlate.HardwareAbstraction\CleanSlate.HardwareAbstraction.csproj" />
+    <ProjectReference Include="..\CleanSlate.IdentityVault\CleanSlate.IdentityVault.csproj" />
+    <ProjectReference Include="..\CleanSlate.LocalAI\CleanSlate.LocalAI.csproj" />
+    <ProjectReference Include="..\CleanSlate.NetworkRandomizer\CleanSlate.NetworkRandomizer.csproj" />
+    <ProjectReference Include="..\CleanSlate.Security\CleanSlate.Security.csproj" />
+    <ProjectReference Include="..\CleanSlate.Infrastructure\CleanSlate.Infrastructure.csproj" />
+    <PackageReference Include="MaterialDesignThemes" Version="5.0.0" />
+    <PackageReference Include="MaterialDesignColors" Version="3.0.0" />
+    <PackageReference Include="Prism.Wpf" Version="8.1.97" />
+    <PackageReference Include="Prism.Unity" Version="8.1.97" />
+    <PackageReference Include="Microsoft.Extensions.Logging" Version="8.0.1" />
+    <PackageReference Include="Microsoft.Extensions.Configuration" Version="8.0.0" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="9.0.0" />
+    <PackageReference Include="Bogus" Version="35.0.1" />
+    <PackageReference Include="Microsoft.Playwright" Version="1.42.0" />
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="8.0.8" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Placeholder icon should not be embedded as a WPF Resource (it is a text placeholder).
+         Treat it as None so the runtime doesn't try to load it as an image resource. -->
+    <None Include="Views/Resources/app.ico" />
+  </ItemGroup>
+
+
+
+</Project>

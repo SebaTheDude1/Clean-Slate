@@ -1,0 +1,40 @@
+# Visual Studio / .NET
+.vs/
+.vscode/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Build outputs
+/bin/
+/obj/
+**/bin/
+**/obj/
+publish/
+
+# Rider
+.idea/
+
+# NuGet
+*.nupkg
+packages/
+
+# Playwright
+playwright-report/
+.playwright/
+
+# Runtime files and caches
+*.log
+*.db
+*.db-shm
+*.db-wal
+*.pfx
+*.p12
+*.key
+*.snk
+
+# OS files
+Thumbs.db
+ehthumbs.db
+.DS_Store

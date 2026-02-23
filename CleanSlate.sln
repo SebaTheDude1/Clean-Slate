@@ -1,0 +1,78 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.34112.339
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CleanSlate.Core", "src\CleanSlate.Core\CleanSlate.Core.csproj", "{A1B2C3D4-E5F6-7890-ABCD-EF1234567890}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CleanSlate.UI", "src\CleanSlate.UI\CleanSlate.UI.csproj", "{B2C3D4E5-F678-90AB-CDEF-1234567890AB}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CleanSlate.HardwareAbstraction", "src\CleanSlate.HardwareAbstraction\CleanSlate.HardwareAbstraction.csproj", "{C3D4E5F6-7890-ABCD-EF12-34567890ABCD}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CleanSlate.NetworkRandomizer", "src\CleanSlate.NetworkRandomizer\CleanSlate.NetworkRandomizer.csproj", "{D4E5F678-90AB-CDEF-1234-567890ABCDEF}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CleanSlate.ForensicCleanup", "src\CleanSlate.ForensicCleanup\CleanSlate.ForensicCleanup.csproj", "{E5F67890-ABCD-EF12-3456-7890ABCDEF12}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CleanSlate.IdentityVault", "src\CleanSlate.IdentityVault\CleanSlate.IdentityVault.csproj", "{F67890AB-CDEF-1234-5678-90ABCDEF1234}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CleanSlate.EmailAutomation", "src\CleanSlate.EmailAutomation\CleanSlate.EmailAutomation.csproj", "{7890ABCDEF-1234-5678-90AB-CDEF12345678}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CleanSlate.LocalAI", "src\CleanSlate.LocalAI\CleanSlate.LocalAI.csproj", "{890ABCDEF1-2345-6789-0ABC-DEF123456789}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CleanSlate.Security", "src\CleanSlate.Security\CleanSlate.Security.csproj", "{90ABCDEF12-3456-7890-ABCDEF-123456789012}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CleanSlate.Infrastructure", "src\CleanSlate.Infrastructure\CleanSlate.Infrastructure.csproj", "{0ABCDEF123-4567-8901-2345-678901234567}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{A1B2C3D4-E5F6-7890-ABCD-EF1234567890}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A1B2C3D4-E5F6-7890-ABCD-EF1234567890}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A1B2C3D4-E5F6-7890-ABCD-EF1234567890}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A1B2C3D4-E5F6-7890-ABCD-EF1234567890}.Release|Any CPU.Build.0 = Release|Any CPU
+		{B2C3D4E5-F678-90AB-CDEF-1234567890AB}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B2C3D4E5-F678-90AB-CDEF-1234567890AB}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B2C3D4E5-F678-90AB-CDEF-1234567890AB}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B2C3D4E5-F678-90AB-CDEF-1234567890AB}.Release|Any CPU.Build.0 = Release|Any CPU
+		{C3D4E5F6-7890-ABCD-EF12-34567890ABCD}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C3D4E5F6-7890-ABCD-EF12-34567890ABCD}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C3D4E5F6-7890-ABCD-EF12-34567890ABCD}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C3D4E5F6-7890-ABCD-EF12-34567890ABCD}.Release|Any CPU.Build.0 = Release|Any CPU
+		{D4E5F678-90AB-CDEF-1234-567890ABCDEF}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D4E5F678-90AB-CDEF-1234-567890ABCDEF}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D4E5F678-90AB-CDEF-1234-567890ABCDEF}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D4E5F678-90AB-CDEF-1234-567890ABCDEF}.Release|Any CPU.Build.0 = Release|Any CPU
+		{E5F67890-ABCD-EF12-3456-7890ABCDEF12}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E5F67890-ABCD-EF12-3456-7890ABCDEF12}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E5F67890-ABCD-EF12-3456-7890ABCDEF12}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E5F67890-ABCD-EF12-3456-7890ABCDEF12}.Release|Any CPU.Build.0 = Release|Any CPU
+		{F67890AB-CDEF-1234-5678-90ABCDEF1234}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F67890AB-CDEF-1234-5678-90ABCDEF1234}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F67890AB-CDEF-1234-5678-90ABCDEF1234}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F67890AB-CDEF-1234-5678-90ABCDEF1234}.Release|Any CPU.Build.0 = Release|Any CPU
+		{7890ABCDEF-1234-5678-90AB-CDEF12345678}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7890ABCDEF-1234-5678-90AB-CDEF12345678}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7890ABCDEF-1234-5678-90AB-CDEF12345678}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7890ABCDEF-1234-5678-90AB-CDEF12345678}.Release|Any CPU.Build.0 = Release|Any CPU
+		{890ABCDEF1-2345-6789-0ABC-DEF123456789}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{890ABCDEF1-2345-6789-0ABC-DEF123456789}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{890ABCDEF1-2345-6789-0ABC-DEF123456789}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{890ABCDEF1-2345-6789-0ABC-DEF123456789}.Release|Any CPU.Build.0 = Release|Any CPU
+		{90ABCDEF12-3456-7890-ABCDEF-123456789012}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{90ABCDEF12-3456-7890-ABCDEF-123456789012}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{90ABCDEF12-3456-7890-ABCDEF-123456789012}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{90ABCDEF12-3456-7890-ABCDEF-123456789012}.Release|Any CPU.Build.0 = Release|Any CPU
+		{0ABCDEF123-4567-8901-2345-678901234567}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0ABCDEF123-4567-8901-2345-678901234567}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0ABCDEF123-4567-8901-2345-678901234567}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0ABCDEF123-4567-8901-2345-678901234567}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {12345678-90AB-CDEF-1234-567890ABCDEF}
+	EndGlobalSection
+EndGlobal

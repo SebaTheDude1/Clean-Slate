@@ -1,0 +1,290 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+
+  <!-- Cyber-Command Color palette -->
+  <Color x:Key="PrimaryBackgroundColor">#06070A</Color> <!-- deeper matte charcoal -->
+  <Color x:Key="SurfaceColor">#0F1216</Color>
+  <Color x:Key="CardColor">#15181D</Color>
+  <Color x:Key="DividerColor">#23262B</Color>
+  <Color x:Key="BodyTextColor">#E6F0FF</Color>
+  <Color x:Key="AccentElectricViolet">#8A2BE2</Color>
+  <Color x:Key="AccentCyanNeon">#00E6F2</Color>
+  <Color x:Key="AccentGlow">#7C55FF</Color>
+
+  <!-- Brushes -->
+  <SolidColorBrush x:Key="BackgroundBrush" Color="{StaticResource PrimaryBackgroundColor}" />
+  <SolidColorBrush x:Key="SurfaceBrush" Color="{StaticResource SurfaceColor}" />
+  <SolidColorBrush x:Key="CardBrush" Color="{StaticResource CardColor}" />
+  <SolidColorBrush x:Key="DividerBrush" Color="{StaticResource DividerColor}" />
+  <SolidColorBrush x:Key="BodyBrush" Color="{StaticResource BodyTextColor}" />
+  <LinearGradientBrush x:Key="AccentGradient" StartPoint="0,0" EndPoint="1,1">
+    <GradientStop Color="{StaticResource AccentElectricViolet}" Offset="0" />
+    <GradientStop Color="#5A00C6" Offset="1" />
+  </LinearGradientBrush>
+  <SolidColorBrush x:Key="AccentBrush" Color="{StaticResource AccentGlow}" />
+  <!-- Primary brush used for primary action buttons -->
+  <SolidColorBrush x:Key="PrimaryBrush" Color="{StaticResource AccentElectricViolet}" />
+
+  <!-- Sidebar glass and neon brushes -->
+  <LinearGradientBrush x:Key="SidebarGlassBrush" StartPoint="0,0" EndPoint="0,1">
+    <GradientStop Color="#0F0D1220" Offset="0" />
+    <GradientStop Color="#08111A33" Offset="1" />
+  </LinearGradientBrush>
+  <SolidColorBrush x:Key="NeonBrush" Color="{StaticResource AccentCyanNeon}" />
+  <SolidColorBrush x:Key="NeonAccent" Color="{StaticResource AccentGlow}" />
+
+  <!-- Small utility brushes -->
+  <SolidColorBrush x:Key="MutedBodyBrush" Color="#9FB0C8" />
+
+  <!-- Typography -->
+  <sys:Double x:Key="AppPadding">14</sys:Double>
+  <CornerRadius x:Key="CardCornerRadius">10,10,10,10</CornerRadius>
+  <FontFamily x:Key="AppFont">JetBrains Mono, Consolas, 'Courier New', monospace</FontFamily>
+  <sys:Double x:Key="HeadingSize">20</sys:Double>
+  <sys:Double x:Key="BodySize">13</sys:Double>
+
+  <!-- Use a clean UI font for headings if available -->
+  <FontFamily x:Key="UiFont">Segoe UI Variable, 'Segoe UI', 'Helvetica Neue', Arial</FontFamily>
+
+  <!-- Global text styles -->
+  <Style TargetType="TextBlock">
+    <Setter Property="Foreground" Value="{StaticResource BodyBrush}" />
+    <Setter Property="FontFamily" Value="{StaticResource AppFont}" />
+    <Setter Property="FontSize" Value="{StaticResource BodySize}" />
+  </Style>
+
+  <!-- Card style -->
+  <Style x:Key="DashboardCardStyle" TargetType="Border">
+    <Setter Property="Background" Value="{StaticResource CardBrush}" />
+    <Setter Property="BorderBrush">
+      <Setter.Value>
+        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+          <GradientStop Color="#1B2630" Offset="0" />
+          <GradientStop Color="#111218" Offset="1" />
+        </LinearGradientBrush>
+      </Setter.Value>
+    </Setter>
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="{StaticResource CardCornerRadius}" />
+    <Setter Property="Padding" Value="16" />
+    <Setter Property="Margin" Value="8" />
+    <Setter Property="Effect">
+      <Setter.Value>
+        <DropShadowEffect Color="#000000" BlurRadius="20" ShadowDepth="4" Opacity="0.5" />
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <!-- Top header style -->
+  <Style x:Key="TopHeaderStyle" TargetType="Border">
+    <Setter Property="Background">
+      <Setter.Value>
+        <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+          <GradientStop Color="#0F0D1220" Offset="0" />
+          <GradientStop Color="#0A0B10" Offset="1" />
+        </LinearGradientBrush>
+      </Setter.Value>
+    </Setter>
+    <Setter Property="CornerRadius" Value="8" />
+    <Setter Property="Padding" Value="10" />
+    <Setter Property="Margin" Value="0,0,0,8" />
+    <Setter Property="Effect">
+      <Setter.Value>
+        <DropShadowEffect Color="#000000" BlurRadius="12" ShadowDepth="2" Opacity="0.35" />
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <!-- Avatar button -->
+  <Style x:Key="AvatarButton" TargetType="Button">
+    <Setter Property="Width" Value="36" />
+    <Setter Property="Height" Value="36" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="Button">
+          <Border Background="{StaticResource CardBrush}" CornerRadius="18" Width="36" Height="36">
+            <TextBlock Text="JB" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="{StaticResource BodyBrush}" FontWeight="Bold" />
+          </Border>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <!-- Icon text style for tab icons -->
+  <Style x:Key="IconText" TargetType="TextBlock">
+    <Setter Property="FontFamily" Value="Segoe UI Symbol" />
+    <Setter Property="Foreground" Value="{StaticResource MutedBodyBrush}" />
+    <Setter Property="FontSize" Value="14" />
+  </Style>
+
+  <!-- Card header style -->
+  <Style x:Key="CardHeaderText" TargetType="TextBlock">
+    <Setter Property="FontSize" Value="14" />
+    <Setter Property="FontWeight" Value="Bold" />
+    <Setter Property="Foreground" Value="{StaticResource BodyBrush}" />
+  </Style>
+
+  <!-- Metric card (small stat) -->
+  <Style x:Key="MetricCardStyle" TargetType="Border" BasedOn="{StaticResource DashboardCardStyle}">
+    <Setter Property="Width" Value="200" />
+    <Setter Property="Height" Value="96" />
+    <Setter Property="Padding" Value="12" />
+    <Setter Property="Margin" Value="6" />
+  </Style>
+
+  <!-- Page section header -->
+  <Style x:Key="SectionHeader" TargetType="TextBlock">
+    <Setter Property="FontSize" Value="16" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="Foreground" Value="{StaticResource AccentBrush}" />
+    <Setter Property="Margin" Value="0,6,0,6" />
+  </Style>
+
+  <!-- Status indicator -->
+  <Style x:Key="StatusIndicatorStyle" TargetType="Ellipse">
+    <Setter Property="Width" Value="12" />
+    <Setter Property="Height" Value="12" />
+    <Setter Property="StrokeThickness" Value="0" />
+    <Setter Property="Fill" Value="#FF3B30" />
+    <Setter Property="RenderTransformOrigin" Value="0.5,0.5" />
+    <Setter Property="RenderTransform">
+      <Setter.Value>
+        <ScaleTransform ScaleX="1" ScaleY="1" />
+      </Setter.Value>
+    </Setter>
+    <Setter Property="Effect">
+      <Setter.Value>
+        <DropShadowEffect x:Name="StatusShadow" Color="#FF3B30" BlurRadius="8" ShadowDepth="0" Opacity="0.6" />
+      </Setter.Value>
+    </Setter>
+    <Style.Triggers>
+      <EventTrigger RoutedEvent="FrameworkElement.Loaded">
+        <BeginStoryboard>
+          <Storyboard RepeatBehavior="Forever" AutoReverse="True">
+            <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)" From="0.9" To="1.15" Duration="0:0:1.2" />
+            <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)" From="0.9" To="1.15" Duration="0:0:1.2" />
+            <DoubleAnimation Storyboard.TargetProperty="(UIElement.Effect).(DropShadowEffect.BlurRadius)" From="6" To="18" Duration="0:0:1.2" />
+            <DoubleAnimation Storyboard.TargetProperty="(UIElement.Effect).(DropShadowEffect.Opacity)" From="0.3" To="0.9" Duration="0:0:1.2" />
+          </Storyboard>
+        </BeginStoryboard>
+      </EventTrigger>
+    </Style.Triggers>
+  </Style>
+
+  <!-- Sidebar button -->
+  <Style x:Key="SidebarButtonStyle" TargetType="Button">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Foreground" Value="{StaticResource BodyBrush}" />
+    <Setter Property="Padding" Value="8,10" />
+    <Setter Property="Margin" Value="0,6,0,0" />
+    <Setter Property="Height" Value="44" />
+    <Setter Property="HorizontalContentAlignment" Value="Left" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="Button">
+          <Border Background="{TemplateBinding Background}" CornerRadius="8,8,8,8" Padding="{TemplateBinding Padding}" BorderBrush="{StaticResource DividerBrush}" BorderThickness="0,0,1,0">
+            <Grid>
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="36" />
+                <ColumnDefinition Width="*" />
+              </Grid.ColumnDefinitions>
+
+              <!-- Vertical glow bar (hidden by default) -->
+              <Rectangle x:Name="LeftGlow" Width="4" Fill="{StaticResource AccentBrush}" HorizontalAlignment="Left" RadiusX="2" RadiusY="2" Visibility="Collapsed">
+                <Rectangle.Effect>
+                  <DropShadowEffect Color="{StaticResource AccentGlow}" BlurRadius="12" ShadowDepth="0" Opacity="0.9" />
+                </Rectangle.Effect>
+              </Rectangle>
+
+              <Border x:Name="IconBorder" Width="28" Height="28" Background="{StaticResource AccentBrush}" CornerRadius="14,14,14,14" VerticalAlignment="Center" HorizontalAlignment="Center" Grid.Column="0" Opacity="0.95">
+                <TextBlock Text="{TemplateBinding Tag}" Foreground="Black" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center" />
+              </Border>
+              <ContentPresenter Grid.Column="1" VerticalAlignment="Center" Margin="12,0,0,0" />
+            </Grid>
+          </Border>
+          <ControlTemplate.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+              <Setter Property="Background" Value="#101316" />
+              <Setter TargetName="IconBorder" Property="Effect">
+                <Setter.Value>
+                  <DropShadowEffect Color="#000000" BlurRadius="8" ShadowDepth="2" Opacity="0.35" />
+                </Setter.Value>
+              </Setter>
+            </Trigger>
+            <Trigger Property="IsPressed" Value="True">
+              <Setter Property="Background" Value="#0E1216" />
+              <Setter TargetName="LeftGlow" Property="Visibility" Value="Visible" />
+            </Trigger>
+            <Trigger Property="IsKeyboardFocused" Value="True">
+              <Setter TargetName="LeftGlow" Property="Visibility" Value="Visible" />
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <!-- Sidebar background style (glass / semi-transparent) -->
+  <Style x:Key="SidebarPanelStyle" TargetType="Border">
+    <Setter Property="Background" Value="#0F12151A" /> <!-- subtle transparency -->
+    <Setter Property="BorderBrush" Value="{StaticResource DividerBrush}" />
+    <Setter Property="BorderThickness" Value="0,0,1,0" />
+    <Setter Property="Padding" Value="12" />
+  </Style>
+
+  <!-- Accent raised button -->
+  <Style x:Key="AccentRaisedButton" TargetType="Button">
+    <Setter Property="Background" Value="{StaticResource AccentGradient}" />
+    <Setter Property="Foreground" Value="White" />
+    <Setter Property="Padding" Value="12,8" />
+    <Setter Property="Margin" Value="6" />
+    <Setter Property="Height" Value="40" />
+    <Setter Property="FontWeight" Value="Bold" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="RenderTransform">
+      <Setter.Value>
+        <TranslateTransform Y="0" />
+      </Setter.Value>
+    </Setter>
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="Button">
+          <Border Background="{TemplateBinding Background}" CornerRadius="20,20,20,20" Padding="{TemplateBinding Padding}" SnapsToDevicePixels="True">
+            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+          </Border>
+          <ControlTemplate.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+              <Setter Property="RenderTransform">
+                <Setter.Value>
+                  <TranslateTransform Y="-2" />
+                </Setter.Value>
+              </Setter>
+              <Setter Property="Opacity" Value="1" />
+            </Trigger>
+            <Trigger Property="IsPressed" Value="True">
+              <Setter Property="RenderTransform">
+                <Setter.Value>
+                  <TranslateTransform Y="0" />
+                </Setter.Value>
+              </Setter>
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <!-- Raised primary button -->
+  <Style x:Key="PrimaryRaisedButton" TargetType="Button" BasedOn="{StaticResource AccentRaisedButton}">
+    <Setter Property="Background" Value="{StaticResource PrimaryBrush}" />
+  </Style>
+
+  <!-- Small icon resources (emoji fallbacks) -->
+  <sys:String x:Key="IconLaunch">🚀</sys:String>
+  <sys:String x:Key="IconSave">💾</sys:String>
+  <sys:String x:Key="IconDelete">🗑️</sys:String>
+
+</ResourceDictionary>

@@ -1,0 +1,27 @@
+<Page x:Class="CleanSlate.UI.Views.Pages.SettingsPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Background="{StaticResource SurfaceBrush}">
+    <Grid>
+        <StackPanel Margin="16">
+            <TextBlock Text="Settings" FontSize="24" FontWeight="Bold" Foreground="{StaticResource BodyBrush}" />
+            <TextBlock x:Name="LastSync" Text="Last sync: --" FontSize="12" Foreground="{StaticResource MutedBodyBrush}" Opacity="0.95" Margin="0,6,0,12" />
+
+            <TextBlock Text="Preferences" Style="{StaticResource SectionHeader}" />
+            <StackPanel Orientation="Vertical">
+                <Border Background="{StaticResource CardBrush}" CornerRadius="8" Padding="10" Margin="0,6,0,0">
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <TextBlock Text="Enable telemetry" Width="200" Foreground="{StaticResource BodyBrush}" />
+                        <ToggleButton Width="60" Height="28" HorizontalAlignment="Right" />
+                    </StackPanel>
+                </Border>
+                <Border Background="{StaticResource CardBrush}" CornerRadius="8" Padding="10" Margin="0,6,0,0">
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <TextBlock Text="Auto-update" Width="200" Foreground="{StaticResource BodyBrush}" />
+                        <ToggleButton Width="60" Height="28" HorizontalAlignment="Right" />
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </StackPanel>
+    </Grid>
+</Page>

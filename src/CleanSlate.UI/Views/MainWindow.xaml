@@ -1,0 +1,226 @@
+<Window x:Class="CleanSlate.UI.Views.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        
+        xmlns:local="clr-namespace:CleanSlate.UI.Views"
+        xmlns:conv="clr-namespace:CleanSlate.UI.Converters"
+        xmlns:prism="http://prismlibrary.com/"
+        prism:ViewModelLocator.AutoWireViewModel="True"
+        mc:Ignorable="d"
+        Title="Clean Slate Framework" Height="800" Width="1200"
+        WindowStartupLocation="CenterScreen"
+        Background="{StaticResource BackgroundBrush}"
+        Closing="Window_Closing">
+
+        <Window.Resources>
+        <conv:BooleanToColorConverter x:Key="BooleanToColorConverter" />
+        <BooleanToVisibilityConverter x:Key="BoolToVis" />
+        <!-- Sidebar label: visible by default; accentuated when selected. Hidden when sidebar collapsed -->
+        <Style x:Key="SidebarLabelStyle" TargetType="TextBlock">
+            <Setter Property="Visibility" Value="Visible" />
+            <Setter Property="Foreground" Value="{StaticResource BodyBrush}" />
+            <Style.Triggers>
+                <!-- Hide labels when the sidebar is collapsed -->
+                <DataTrigger Binding="{Binding IsSidebarCollapsed, RelativeSource={RelativeSource AncestorType=Window}}" Value="True">
+                    <Setter Property="Visibility" Value="Collapsed" />
+                </DataTrigger>
+                <!-- When the parent list item is selected, make labels accentuated -->
+                <DataTrigger Binding="{Binding IsSelected, RelativeSource={RelativeSource AncestorType=ListBoxItem}}" Value="True">
+                    <Setter Property="Foreground" Value="{StaticResource AccentBrush}" />
+                    <Setter Property="FontWeight" Value="SemiBold" />
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+
+        <!-- Icon style: muted by default, neon when selected -->
+        <Style x:Key="SidebarIconStyle" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{StaticResource MutedBodyBrush}" />
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding IsSelected, RelativeSource={RelativeSource AncestorType=ListBoxItem}}" Value="True">
+                    <Setter Property="Foreground" Value="{StaticResource NeonBrush}" />
+                </DataTrigger>
+                <!-- Hover glow: brighten icon when item is hovered -->
+                <DataTrigger Binding="{Binding IsMouseOver, RelativeSource={RelativeSource AncestorType=ListBoxItem}}" Value="True">
+                    <Setter Property="Foreground" Value="{StaticResource NeonBrush}" />
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+        <Style x:Key="SidebarTabItemStyle" TargetType="TabItem">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TabItem">
+                        <Grid>
+                                            <Border x:Name="Root" Background="Transparent" Padding="8" Margin="0,4,0,4">
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="40" />
+                                                        <ColumnDefinition Width="*" />
+                                                    </Grid.ColumnDefinitions>
+                                                    <!-- selection indicator (neon strip) -->
+                                                    <Rectangle x:Name="Sel" Width="4" Fill="{StaticResource NeonBrush}" HorizontalAlignment="Left" RadiusX="2" RadiusY="2" Visibility="Collapsed" VerticalAlignment="Stretch" Margin="0,4,0,4">
+                                                        <Rectangle.Effect>
+                                                            <DropShadowEffect Color="{Binding Fill.Color, RelativeSource={RelativeSource Self}}" BlurRadius="12" ShadowDepth="0" Opacity="0.9" />
+                                                        </Rectangle.Effect>
+                                                    </Rectangle>
+                                                    <!-- Present the header content so the header can supply an icon glyph + label -->
+                                                    <ContentPresenter x:Name="HeaderPresenter" Grid.Column="0" Grid.ColumnSpan="2" VerticalAlignment="Center" Margin="12,0,0,0" />
+                                                </Grid>
+                                            </Border>
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter TargetName="Sel" Property="Visibility" Value="Visible" />
+                                <Setter TargetName="Root" Property="Background" Value="#101016" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <!-- Auto so the column sizes to the animated SidebarHost width -->
+            <ColumnDefinition x:Name="SidebarColumn" Width="Auto" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <!-- Sidebar (left navigation) - collapsible with persistent button -->
+        <Border x:Name="SidebarHost" Grid.Column="0" Width="280" MinWidth="68" Background="{StaticResource SidebarGlassBrush}" Padding="12" CornerRadius="8">
+            <Border.Effect>
+                <DropShadowEffect Color="#55000000" BlurRadius="18" ShadowDepth="2" Opacity="0.35" />
+            </Border.Effect>
+            <DockPanel>
+                <Grid DockPanel.Dock="Top" VerticalAlignment="Top">
+                    <TextBlock Text="CLEAN SLATE" FontSize="18" FontWeight="Bold" Foreground="{StaticResource BodyBrush}" VerticalAlignment="Center" />
+                    <Button x:Name="SidebarCollapseButton" Width="34" Height="28" HorizontalAlignment="Right" VerticalAlignment="Center" ToolTip="Collapse/Expand" Margin="6,0,0,0">
+                        <TextBlock x:Name="SidebarCollapseGlyph" FontFamily="Segoe MDL2 Assets" Text="&#xE76B;" FontSize="14" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Button>
+                </Grid>
+
+                <!-- Use ListBox for reliable left-side vertical navigation -->
+                <ListBox x:Name="SidebarList" DockPanel.Dock="Top" Background="Transparent" BorderThickness="0" SelectionChanged="SidebarList_SelectionChanged" SelectedIndex="0">
+                    <ListBox.ItemContainerStyle>
+                        <Style TargetType="ListBoxItem">
+                            <Setter Property="Template">
+                                <Setter.Value>
+                                    <ControlTemplate TargetType="ListBoxItem">
+                                        <Grid>
+                                            <Border x:Name="Root" Background="Transparent" Padding="8" Margin="0,4,0,4">
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="40" />
+                                                        <ColumnDefinition Width="*" />
+                                                    </Grid.ColumnDefinitions>
+                                                    <Rectangle x:Name="Sel" Width="4" Fill="{StaticResource NeonBrush}" HorizontalAlignment="Left" RadiusX="2" RadiusY="2" Visibility="Collapsed" VerticalAlignment="Stretch" Margin="0,4,0,4">
+                                                        <Rectangle.Effect>
+                                                            <DropShadowEffect Color="{Binding Fill.Color, RelativeSource={RelativeSource Self}}" BlurRadius="12" ShadowDepth="0" Opacity="0.9" />
+                                                        </Rectangle.Effect>
+                                                    </Rectangle>
+                                                    <ContentPresenter x:Name="ContentPresenter" Grid.Column="0" Grid.ColumnSpan="2" VerticalAlignment="Center" Margin="12,0,0,0" />
+                                                </Grid>
+                                            </Border>
+                                        </Grid>
+                                        <ControlTemplate.Triggers>
+                                            <Trigger Property="IsSelected" Value="True">
+                                                <Setter TargetName="Sel" Property="Visibility" Value="Visible" />
+                                                <Setter TargetName="Root" Property="Background" Value="#101016" />
+                                            </Trigger>
+                                            <Trigger Property="IsMouseOver" Value="True">
+                                                <Setter TargetName="Root" Property="Background" Value="#0F0F15" />
+                                            </Trigger>
+                                        </ControlTemplate.Triggers>
+                                    </ControlTemplate>
+                                </Setter.Value>
+                            </Setter>
+                        </Style>
+                    </ListBox.ItemContainerStyle>
+                    <!-- items -->
+                    <ListBoxItem Tag="DashboardPage">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE10F;" FontSize="14" Style="{StaticResource SidebarIconStyle}" />
+                            <TextBlock Text="Dashboard" Margin="8,0,0,0" Style="{StaticResource SidebarLabelStyle}" />
+                        </StackPanel>
+                    </ListBoxItem>
+                    <ListBoxItem Tag="IdentityVaultPage">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE72E;" FontSize="14" Style="{StaticResource SidebarIconStyle}" />
+                            <TextBlock Text="Identity Vault" Margin="8,0,0,0" Style="{StaticResource SidebarLabelStyle}" />
+                        </StackPanel>
+                    </ListBoxItem>
+                    <ListBoxItem Tag="TrialRunnerPage">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE768;" FontSize="14" Style="{StaticResource SidebarIconStyle}" />
+                            <TextBlock Text="Trial Runner" Margin="8,0,0,0" Style="{StaticResource SidebarLabelStyle}" />
+                        </StackPanel>
+                    </ListBoxItem>
+                    <ListBoxItem Tag="ForensicCleanupPage">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE74D;" FontSize="14" Style="{StaticResource SidebarIconStyle}" />
+                            <TextBlock Text="Forensic Cleanup" Margin="8,0,0,0" Style="{StaticResource SidebarLabelStyle}" />
+                        </StackPanel>
+                    </ListBoxItem>
+                    <ListBoxItem Tag="NetworkPivotPage">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE13A;" FontSize="14" Style="{StaticResource SidebarIconStyle}" />
+                            <TextBlock Text="Network Pivot" Margin="8,0,0,0" Style="{StaticResource SidebarLabelStyle}" />
+                        </StackPanel>
+                    </ListBoxItem>
+                    <ListBoxItem Tag="SettingsPage">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE115;" FontSize="14" Style="{StaticResource SidebarIconStyle}" />
+                            <TextBlock Text="Settings" Margin="8,0,0,0" Style="{StaticResource SidebarLabelStyle}" />
+                        </StackPanel>
+                    </ListBoxItem>
+                </ListBox>
+
+                <StackPanel DockPanel.Dock="Bottom" Orientation="Vertical" Margin="0,8,0,0">
+                    <Button Content="One-Click Morph" Style="{StaticResource PrimaryRaisedButton}" Height="40" />
+                    <Button Content="Sanitize System" Style="{StaticResource AccentRaisedButton}" Margin="0,8,0,0" />
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <!-- Content Frame + Top Header -->
+        <Border Grid.Column="1" Background="Transparent" Padding="12">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+
+                <Border Style="{StaticResource TopHeaderStyle}" Grid.Row="0">
+                    <DockPanel>
+                        <StackPanel Orientation="Horizontal" DockPanel.Dock="Left" VerticalAlignment="Center">
+                            <TextBlock Text="Clean Slate" FontFamily="{StaticResource UiFont}" FontSize="16" FontWeight="Bold" Foreground="{StaticResource BodyBrush}" VerticalAlignment="Center" />
+                            <TextBlock Text="  •  " Foreground="{StaticResource MutedBodyBrush}" VerticalAlignment="Center" Margin="6,0,6,0" />
+                            <TextBlock x:Name="PageTitle" Text="Dashboard" FontFamily="{StaticResource UiFont}" FontSize="14" VerticalAlignment="Center" Foreground="{StaticResource MutedBodyBrush}" />
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" VerticalAlignment="Center">
+                            <TextBlock x:Name="TopLastSync" Text="Last sync: --" FontSize="12" Foreground="{StaticResource MutedBodyBrush}" VerticalAlignment="Center" Margin="0,0,12,0" />
+                            <Button Style="{StaticResource AvatarButton}" />
+                        </StackPanel>
+                    </DockPanel>
+                </Border>
+
+                <Frame x:Name="MainFrame" Grid.Row="1" NavigationUIVisibility="Hidden" />
+            </Grid>
+        </Border>
+
+        <!-- Onboarding overlay (first-run guidance) -->
+        <Grid x:Name="OnboardingOverlay" Visibility="Collapsed" Background="#AA000000" Grid.ColumnSpan="2">
+            <Border Width="640" Height="320" Background="{StaticResource CardBrush}" CornerRadius="{StaticResource CardCornerRadius}" VerticalAlignment="Center" HorizontalAlignment="Center" Padding="24">
+                <StackPanel>
+                    <TextBlock Text="Welcome to Clean Slate" FontSize="20" FontWeight="Bold" Foreground="{StaticResource BodyBrush}" />
+                    <TextBlock Text="This brief tour will help you get started.\n\n- Use the left navigation to pick a module.\n- The main area shows dashboards and tools.\n- Try 'One-Click Morph' to simulate a profile change." TextWrapping="Wrap" Margin="0,12,0,12" Foreground="{StaticResource BodyBrush}" />
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                        <Button x:Name="CloseOnboardingButton" Content="Got it" Style="{StaticResource AccentRaisedButton}" Width="100" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </Grid>
+</Window>

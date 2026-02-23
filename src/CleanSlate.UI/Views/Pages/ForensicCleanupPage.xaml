@@ -1,0 +1,21 @@
+<Page x:Class="CleanSlate.UI.Views.Pages.ForensicCleanupPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Background="{StaticResource SurfaceBrush}">
+    <Grid>
+        <StackPanel Margin="16">
+            <TextBlock Text="Forensic Cleanup" FontSize="24" FontWeight="Bold" Foreground="{StaticResource BodyBrush}" />
+            <TextBlock x:Name="LastSync" Text="Last sync: --" FontSize="12" Foreground="{StaticResource MutedBodyBrush}" Opacity="0.95" Margin="0,6,0,12" />
+
+            <TextBlock Text="Recent Actions" Style="{StaticResource SectionHeader}" />
+            <StackPanel>
+                <Border Background="{StaticResource CardBrush}" CornerRadius="8" Padding="10" Margin="0,6,0,0">
+                    <TextBlock Text="• Cleaned temp files — 120MB freed" Foreground="{StaticResource BodyBrush}" />
+                </Border>
+                <Border Background="{StaticResource CardBrush}" CornerRadius="8" Padding="10" Margin="0,6,0,0">
+                    <TextBlock Text="• Removed orphaned keys — 12 items" Foreground="{StaticResource BodyBrush}" />
+                </Border>
+            </StackPanel>
+        </StackPanel>
+    </Grid>
+</Page>
